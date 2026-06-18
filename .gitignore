@@ -1,0 +1,21 @@
+# Local secrets and configuration
+.env
+.env.*
+*.env
+secrets.*
+*.secret
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
