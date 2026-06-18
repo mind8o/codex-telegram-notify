@@ -42,6 +42,36 @@ The PowerShell script checks process, user, and machine environment variables. I
 
 Notifications should be short and simple. Do not include full logs, secrets, credentials, private keys, or private data in notification text.
 
+## Telegram Bot Setup
+
+Create a dedicated Telegram bot:
+
+1. Open Telegram and start a chat with `@BotFather`.
+2. Send `/newbot`.
+3. Follow BotFather's prompts to choose a display name and username.
+4. Copy the bot token BotFather gives you. Treat it as a secret.
+5. Open a chat with your new bot and send it a first message, such as `hello`.
+
+The bot cannot send you messages until you have started a chat with it.
+
+After setting `TELEGRAM_BOT_TOKEN`, retrieve your chat ID with:
+
+```powershell
+Invoke-RestMethod `
+  -Uri "https://api.telegram.org/bot$env:TELEGRAM_BOT_TOKEN/getUpdates" `
+  -Method Get
+```
+
+Look in the response for:
+
+```text
+message.chat.id
+```
+
+Use that value as `TELEGRAM_CHAT_ID`.
+
+If no update appears, send another message to the bot in Telegram and run the `getUpdates` command again. Do not paste the bot token, chat ID, or full API response into commits, logs, or public issues.
+
 ## Windows PowerShell Setup
 
 Persistent user environment variables:
